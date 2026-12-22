@@ -4,10 +4,8 @@ Erzeugt `~/.agents/AGENTS.md` aus gemeinsamen Regeln, Systemdaten und optionalen
 
 ## Einrichten
 
-Ersetze `<Repo-URL>` durch die Klon-URL dieses Repositorys.
-
 ```sh
-git clone <Repo-URL> ~/.agents/source
+git clone https://github.com/fhatje/agents-file.git ~/.agents/source
 ~/.agents/source/update --local
 ```
 
