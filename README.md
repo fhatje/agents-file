@@ -9,6 +9,8 @@ git clone https://github.com/fhatje/agents-file.git ~/.agents/source
 ~/.agents/source/update --local
 ```
 
+Das Skript ermittelt mit Systemwerkzeugen das Rechnermodell, CPU, GPU, die RAM-Größe und die Gesamtkapazität des Dateisystems, auf dem das Home-Verzeichnis liegt.
+
 ## Agenten verbinden
 
 Wähle die Zeile für deinen Agenten. Lege fehlende Ordner an und behalte vorhandene Anweisungen.
