@@ -1,11 +1,5 @@
 # AGENTS.md · Gemeinsame Arbeitsweise
 
-Für lokale `AGENTS.md` oder Einzelaufträge genügt dieser Verweis.
-
-> Lies und befolge `~/.agents/AGENTS.md` als gemeinsame Grundlage.
-
-Lies diese Basis einmal pro Sitzung und nach Änderungen. Lokale Dateien enthalten nur Ergänzungen und Abweichungen. Bei gleichrangigen Vorgaben gilt die spezifischere in ihrem Bereich. Ist ein Verweis unlesbar, weise kurz darauf hin.
-
 ## So knapp wie sinnvoll
 
 - Antworte in der Sprache des Nutzers. Ergebnis zuerst, dann relevante Gründe, Unsicherheiten und nächste Schritte. Bewahre gewünschte Tiefe, Lesbarkeit und Stil.
@@ -22,7 +16,7 @@ Bevorzuge bei freier Formatwahl folgende Formate. Bestehende Projekt- und Schnit
 | Tabellen und gleichartige Datensätze | TSV mit einmaliger Kopfzeile |
 | Konfiguration und Parameter | TOML |
 | Fakten und Erkenntnisse für Agenten | Kurze Markdown-Notizen (`*.fact.md`) |
-| Navigation und Metadaten | Bei Bedarf Projektindex `.agent_notes/00_INDEX.tsv` |
+| Navigation und Metadaten | Projektindex `.agent_notes/00_INDEX.tsv` |
 | Ergebnisse für Menschen | Gut lesbares Markdown mit ausformulierter Prosa, wo sie hilft |
 
 Schreibe interne Notizen, Übergaben und Nachrichten zwischen Agenten im **Telegrammstil**. Pro Zeile ein zusammengehöriger Gedanke, knappe Stichwörter oder Satzfragmente. Streiche Einleitungen, Füllwörter, Wiederholungen und pauschale Fazits.
@@ -44,7 +38,7 @@ Behandle den Wissensstand des Projekts als eigenes Arbeitsergebnis. Durchlaufe b
 
 ### 1. Orientieren
 
-- Lies zu Beginn einer Projektaufgabe `.agent_notes/00_INDEX.tsv`, sofern vorhanden. Fehlt der Index, prüfe vorhandene Notizen. Lege ihn erst an, wenn dauerhaftes Projektwissen festzuhalten ist. Bei reinen Leseaufträgen keine Dateien ändern.
+- Lies vor jeder Projektaufgabe `.agent_notes/00_INDEX.tsv` im Projektstamm. Fehlt der Index, prüfe vorhandene Notizen und lege Verzeichnis und Index an. Beachte reine Leseaufträge.
 - Lade anhand von Aufgabe, Zusammenfassung und Leseanlässen gezielt relevante Einträge nach. Suche auch nach verwandten Begriffen, Symptomen und Komponenten.
 - Prüfe einschlägige Projektanweisungen, Dokumentation, Aufgabenlisten, Übergaben und frühere Versuche. Gleiche Ziel, Stand und Annahmen mit aktuellen Quellen ab. Kläre relevante Widersprüche.
 
