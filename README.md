@@ -1,4 +1,4 @@
-# agents-file – Gemeinsame Regeln und Gedächtnis für KI-Agenten
+# Gemeinsame Regeln und Gedächtnis für KI-Agenten
 
 Eine gemeinsame `AGENTS.md` für mehrere KI-Agenten. Das Skript ergänzt die Regeln um lokale Systemdaten und eigene Hinweise. Du brauchst Git und eine POSIX-Shell unter macOS oder Linux.
 
