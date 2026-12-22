@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+umask 077
+cd "$(dirname "$0")"
+case ${1-} in
+  '') if [ -e .git ] && git remote get-url origin >/dev/null 2>&1; then git pull --ff-only; fi ;;
+  --local) ;;
+  *) echo 'Usage: update [--local]' >&2; exit 2 ;;
+esac
+dest=$HOME/.agents
+mkdir -p "$dest"
+out=$dest/AGENTS.md
+tmp=$(mktemp "$dest/.generated.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+marker='<!-- Generiert aus rules.md und ~/.agents/local.md. Lokale Änderungen in local.md eintragen. -->'
+field() { [ -z "$2" ] || printf -- '- %s: %s\n' "$1" "$2"; }
+{
+  echo "$marker"
+  cat rules.md
+  printf '\n## Lokaler Rechner\n\n'
+  case $(uname -s) in
+    Darwin)
+      field System "macOS $(sw_vers -productVersion) ($(uname -m))"
+      field Modell "$(sysctl -n hw.model 2>/dev/null || :)"
+      field CPU "$(sysctl -n machdep.cpu.brand_string 2>/dev/null || :)"
+      ram=$(sysctl -n hw.memsize 2>/dev/null || :)
+      [ -z "$ram" ] || field RAM "$((ram / 1073741824)) GiB"
+      ;;
+    Linux)
+      if [ -r /etc/os-release ]; then . /etc/os-release; fi
+      field System "${PRETTY_NAME:-Linux} ($(uname -m))"
+      [ ! -r /proc/cpuinfo ] || field CPU "$(awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo)"
+      [ ! -r /proc/meminfo ] || field RAM "$(awk '/^MemTotal:/ {printf "%.1f GiB nutzbar", $2/1048576}' /proc/meminfo)"
+      if [ -d "$HOME/.local/share/omarchy" ] || command -v omarchy-update >/dev/null; then
+        printf '\nOmarchy installiert. Nutze für Systemänderungen die von Omarchy empfohlenen Verfahren und Paketmanager.\n'
+      fi
+      ;;
+    *) field System "$(uname -srm)" ;;
+  esac
+  if [ -s "$dest/local.md" ]; then
+    printf '\n'
+    cat "$dest/local.md"
+  fi
+} > "$tmp"
+if [ -e "$out" ] || [ -L "$out" ]; then
+  [ -f "$out" ] && [ ! -L "$out" ] || { echo "Prüfe $out" >&2; exit 1; }
+  if cmp -s "$tmp" "$out"; then exit 0; fi
+  if [ "$(head -n 1 "$out")" != "$marker" ]; then
+    backup=$(mktemp "$dest/AGENTS.md.backup.XXXXXX")
+    cp "$out" "$backup"
+    echo "Sicherung $backup"
+  fi
+fi
+mv "$tmp" "$out"
+echo "Aktualisiert $out"
